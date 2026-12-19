@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Learning — XII RPL II • SMKN 2 Mojokerto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef3f9;
+      --primary: #0f4c81;
+      --primary-hover: #0a3860;
+      --accent: #0ea5e9;
+      --accent-soft: #e0f2fe;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Layout Split: Sidebar + Main */
+    .layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Sticky Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo-title {
+      font-weight: 800;
+      font-size: 1.1rem;
+      line-height: 1.2;
+      color: var(--primary);
+    }
+
+    .logo-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .sidebar-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .side-nav a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .side-nav a:hover,
+    .side-nav a.active {
+      background: var(--accent-soft);
+      color: var(--primary);
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .mini-stat {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .mini-stat span {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .btn-live {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-live:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Main Content */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #0f4c81 0%, #0b3358 100%);
+      color: #fff;
+      border: none;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero-card p {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.98rem;
+      max-width: 60ch;
+      margin-bottom: 22px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-white {
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-ghost {
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: background 0.2s ease;
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Section Heading */
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .section-head p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Team List (Row Layout) */
+    .member-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .member-row {
+      display: grid;
+      grid-template-columns: 48px 220px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .member-row:hover {
+      background: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.08);
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .member-info strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .role-chip {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .member-job {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+
+    /* Links Bento Grid 2x2 */
+    .bento-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .link-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: all 0.2s ease;
+    }
+
+    .link-box:hover {
+      background: #fff;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 76, 129, 0.08);
+    }
+
+    .link-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .link-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .link-arrow {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .link-box h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .link-box p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .link-url {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      padding: 10px 0 24px;
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .member-row {
+        grid-template-columns: 46px 1fr;
+      }
+
+      .member-job {
+        grid-column: 1 / -1;
+        padding-top: 6px;
+        border-top: 1px dashed var(--border);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 22px;
+      }
+
+      .bento-links {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <!-- Sidebar Kiri -->
+    <aside class="sidebar">
+      <div class="logo-row">
+        <div class="logo-badge">EL</div>
+        <div>
+          <div class="logo-title">E-Learning</div>
+          <div class="logo-sub">XII RPL II • SMKN 2 Mojokerto</div>
+        </div>
+      </div>
+
+      <p class="sidebar-desc">
+        Dokumentasi tim, pembagian jobdesk, serta tautan resmi pengembangan sistem E-Learning SMKN 2 Mojokerto tahun 2026.
+      </p>
+
+      <nav class="side-nav" aria-label="Menu">
+        <a href="#ringkasan" class="active">Ringkasan Proyek <span>&rsaquo;</span></a>
+        <a href="#anggota">Anggota &amp; Jobdesk <span>&rsaquo;</span></a>
+        <a href="#tautan">Lampiran &amp; Link <span>&rsaquo;</span></a>
+      </nav>
+
+      <div class="mini-stats">
+        <div class="mini-stat">
+          <strong>5</strong>
+          <span>Anggota</span>
+        </div>
+        <div class="mini-stat">
+          <strong>3</strong>
+          <span>Role</span>
+        </div>
+        <div class="mini-stat">
+          <strong>4</strong>
+          <span>Tautan</span>
+        </div>
+      </div>
+
+      <a href="https://peppy-kulfi-c9b9f4.netlify.app" target="_blank" rel="noopener noreferrer" class="btn-live">
+        Buka Website Live &nearr;
+      </a>
+    </aside>
+
+    <!-- Konten Utama Kanan -->
+    <main class="main">
+      <!-- Hero / Ringkasan -->
+      <section id="ringkasan" class="card hero-card">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          Proyek Aktif • 2026
+        </div>
+        <h1>Sistem E-Learning SMKN 2 Mojokerto</h1>
+        <p>
+          Platform pembelajaran digital yang dirancang untuk mempermudah interaksi belajar mengajar antara Admin, Guru, dan Murid dalam satu sistem terintegrasi.
+        </p>
+
+        <div class="tags">
+          <span class="tag">Login Multi-Role</span>
+          <span class="tag">Dashboard Admin</span>
+          <span class="tag">Dashboard Guru</span>
+          <span class="tag">Dashboard Murid</span>
+          <span class="tag">Manajemen Materi &amp; Tugas</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="https://www.figma.com/design/4AFr2HLDEUmeDk5seHzHhZ/Untitled?node-id=0-1&m=dev&t=Pfam1BO20ShHsHaf-1" target="_blank" rel="noopener noreferrer" class="btn-white">
+            Lihat Desain UI/UX &nearr;
+          </a>
+          <a href="https://www.figma.com/design/4AFr2HLDEUmeDk5seHzHhZ/Untitled?node-id=137-102&t=eA67wXScP7c1cqJC-1" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+            Buka Wireframe
+          </a>
+          <a href="https://trello.com/invite/b/6b19edc7a0157f26e1feb6ed/ATTI785a92b5c133ce71db15a9494b85103509F9618A/e-learning-smkn2" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+            Board Trello
+          </a>
+        </div>
+      </section>
+
+      <!-- Anggota & Jobdesk (List Vertikal) -->
+      <section id="anggota" class="card">
+        <div class="section-head">
+          <h2>Anggota &amp; Jobdesk</h2>
+          <p>Pembagian peran dan tanggung jawab lima anggota kelompok kelas XII RPL II.</p>
+        </div>
+
+        <div class="member-list">
+          <div class="member-row">
+            <div class="avatar">RB</div>
+            <div class="member-info">
+              <strong>Reyhan Bagus pirwanto</strong>
+              <span class="role-chip">Alur Sistem</span>
+            </div>
+            <div class="member-job">
+              Merancang dan membangun alur sistem E-learning.
+            </div>
+          </div>
+
+          <div class="member-row">
+            <div class="avatar">MF</div>
+            <div class="member-info">
+              <strong>M Fatchul Ichsan</strong>
+              <span class="role-chip">System Flow &amp; Trello</span>
+            </div>
+            <div class="member-job">
+              Ikut dalam merancang alur sistem dan memberi arahan melalui trello.
+            </div>
+          </div>
+
+          <div class="member-row">
+            <div class="avatar">DB</div>
+            <div class="member-info">
+              <strong>Dandy Bramastaputra</strong>
+              <span class="role-chip">UI/UX Designer</span>
+            </div>
+            <div class="member-job">
+              Merancang dan membangun interface pengguna(UI/UX), fokus dalam tampilan dashboard murid dan guru.
+            </div>
+          </div>
+
+          <div class="member-row">
+            <div class="avatar">OD</div>
+            <div class="member-info">
+              <strong>Odyantoro</strong>
+              <span class="role-chip">UI/UX Designer</span>
+            </div>
+            <div class="member-job">
+              Merancang dan membangun interface pengguna(UI/UX), fokus ke form login dan dashboard admin.
+            </div>
+          </div>
+
+          <div class="member-row">
+            <div class="avatar">AA</div>
+            <div class="member-info">
+              <strong>Ahmad Arif Pratama</strong>
+              <span class="role-chip">Wireframer</span>
+            </div>
+            <div class="member-job">
+              Membuat wireframe E-learning.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lampiran & Tautan (Grid 2x2) -->
+      <section id="tautan" class="card">
+        <div class="section-head">
+          <h2>Lampiran &amp; Tautan Proyek</h2>
+          <p>Akses langsung ke seluruh hasil kerja tim E-Learning.</p>
+        </div>
+
+        <div class="bento-links">
+          <a href="https://peppy-kulfi-c9b9f4.netlify.app" target="_blank" rel="noopener noreferrer" class="link-box">
+            <div>
+              <div class="link-top">
+                <span class="link-badge">Website</span>
+                <span class="link-arrow">&nearr;</span>
+              </div>
+              <h3 style="margin-top: 12px;">Website E-Learning (Live)</h3>
+              <p>Akses langsung website E-Learning yang telah di-deploy di Netlify.</p>
+            </div>
+            <div class="link-url">peppy-kulfi-c9b9f4.netlify.app</div>
+          </a>
+
+          <a href="https://www.figma.com/design/4AFr2HLDEUmeDk5seHzHhZ/Untitled?node-id=0-1&m=dev&t=Pfam1BO20ShHsHaf-1" target="_blank" rel="noopener noreferrer" class="link-box">
+            <div>
+              <div class="link-top">
+                <span class="link-badge">Figma UI/UX</span>
+                <span class="link-arrow">&nearr;</span>
+              </div>
+              <h3 style="margin-top: 12px;">Desain UI/UX</h3>
+              <p>Tampilan antarmuka form login, dashboard admin, guru, dan murid.</p>
+            </div>
+            <div class="link-url">figma.com/design/...node-id=0-1</div>
+          </a>
+
+          <a href="https://www.figma.com/design/4AFr2HLDEUmeDk5seHzHhZ/Untitled?node-id=137-102&t=eA67wXScP7c1cqJC-1" target="_blank" rel="noopener noreferrer" class="link-box">
+            <div>
+              <div class="link-top">
+                <span class="link-badge">Figma Wireframe</span>
+                <span class="link-arrow">&nearr;</span>
+              </div>
+              <h3 style="margin-top: 12px;">Wireframe E-Learning</h3>
+              <p>Kerangka dasar tata letak halaman sebelum tahap desain final.</p>
+            </div>
+            <div class="link-url">figma.com/design/...node-id=137-102</div>
+          </a>
+
+          <a href="https://trello.com/invite/b/6b19edc7a0157f26e1feb6ed/ATTI785a92b5c133ce71db15a9494b85103509F9618A/e-learning-smkn2" target="_blank" rel="noopener noreferrer" class="link-box">
+            <div>
+              <div class="link-top">
+                <span class="link-badge">Trello</span>
+                <span class="link-arrow">&nearr;</span>
+              </div>
+              <h3 style="margin-top: 12px;">Board Trello</h3>
+              <p>Papan manajemen tugas dan arahan progres tim E-Learning SMKN 2.</p>
+            </div>
+            <div class="link-url">trello.com/.../e-learning-smkn2</div>
+          </a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <strong>E-Learning</strong> &bull; Kelas XII RPL II &bull; SMKN 2 Mojokerto &bull; 2026
+      </footer>
+    </main>
+  </div>
+
+</body>
+</html>
